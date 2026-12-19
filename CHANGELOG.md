@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI uses Bun 1.4.4 (was 1.4.2).
+- CI uses Bun 1.5.0 with built-in lint and formatting. `check` verifies lint and formatting behavior on isolated fixtures.
+- Development uses stable TypeScript 7.1.2 (`tsc`), Vitest 5.1.2 and Pi 1.10.0. The extension's peer ranges and Node minimum are unchanged.
 
 ## [0.1.1] - 2026-09-24
 
