@@ -8,7 +8,7 @@ OpenAI native web search extension for the pi coding agent.
 - `npm install` / `npm ci` - install dependencies as an npm consumer
 - `bun test` / `npm test` - run vitest tests
 - `bun run typecheck` - run tsc with strict TypeScript settings
-- `bun run check` - run typecheck and Biome
+- `bun run check` - run typecheck and Bun lint/fmt
 
 ## Conventions
 
