@@ -40,9 +40,13 @@
 		"test": "vitest --run",
 		"test:watch": "vitest",
 		"typecheck": "tsc --noEmit",
-		"lint": "bun lint --no-script --deny-warnings src test vitest.config.ts && bun fmt --no-script --check src test vitest.config.ts",
-		"lint:fix": "bun lint --no-script --fix src test vitest.config.ts && bun fmt --no-script src test vitest.config.ts",
-		"check": "tsc --noEmit && bun run lint"
+		"lint:code": "bun lint --no-script --deny-warnings 'src/**/*.ts' 'test/**/*.ts' vitest.config.ts",
+		"lint:format": "bun fmt --no-script 'src/**/*.ts' 'test/**/*.ts' vitest.config.ts",
+		"lint:typed": "bun run lint:code --type-aware --type-check",
+		"lint": "bun run lint:code && bun run lint:typed && bun run lint:format --check",
+		"lint:fix": "bun run lint:typed --fix && bun run lint:format && bun run lint:code",
+		"test:lint": "bun test/lint-fixtures.ts",
+		"check": "bun run typecheck && bun run lint && bun run test:lint"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-ai": "*",
